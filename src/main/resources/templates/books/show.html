@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book page</title>
+</head>
+<body>
+
+<p th:text="${'ID: ' + book.bookId}">ID</p>
+<p th:text="${'Title: ' + book.title}">Title</p>
+<p th:text="${'Author: ' + book.author}">Author</p>
+<p th:text="${'Year of publication: ' + book.yearOfPublication}">Year</p>
+
+<hr/>
+
+<h3>Owner of book: </h3>
+
+<!-- Форма назначения книги -->
+<form th:if="${bookOwner == null}"
+      th:method="POST"
+      th:action="@{/books/{id}/assign(id=${book.bookId})}"
+      th:object="${person}">
+
+    <label for="people">
+        This book is free.<br/>Who assign it to?
+    </label>
+
+    <select th:field="*{personId}" id="people">
+        <option th:each="p : ${peopleList}"
+                th:value="${p.personId}"
+                th:text="${p.name}">
+        </option>
+    </select>
+
+    <input type="submit" value="Assign book">
+</form>
+
+<!-- Форма деасайна книги -->
+<form th:if="${bookOwner != null}"
+      th:method="POST"
+      th:action="@{/books/{id}/deassign(id=${book.bookId})}">
+
+    <p>Current owner: <span th:text="${bookOwner.name}"></span></p>
+    <input type="submit" value="Deassign book">
+</form>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/books/{id}/edit(id=${book.bookId})}">
+    <button type="submit">Edit Book</button>
+</form>
+
+<form th:method="DELETE" th:action="@{/books/{id}(id=${book.bookId})}">
+    <button type="submit">Delete Book</button>
+</form>
+
+</body>
+</html>
