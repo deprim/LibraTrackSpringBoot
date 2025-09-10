@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Person page</title>
+</head>
+<body>
+
+<p th:text="${'Id: ' + person.getPersonId()}">Value</p>
+<p th:text="${'Name: ' + person.getName()}">Value</p>
+<p th:text="${'Year of birth: ' + person.getYear_of_birth()}">Value</p>
+
+<hr/>
+
+<h3>Books assigned to person</h3>
+
+<p th:if="${booksOwned.isEmpty()}">No books assigned to person</p>
+<ul th:unless="${booksOwned.isEmpty()}">
+    <li th:style="'color:' + ${book.bookIsOverdue ? 'black' : 'red'}" th:each="book : ${booksOwned}" th:text="${book.title}"></li>
+</ul>
+
+
+<hr/>
+
+
+
+<form th:method="GET" th:action="@{/people/{id}/edit(id=${person.getPersonId()})}">
+    <button type="submit">Edit Person</button>
+</form>
+
+<form th:method="DELETE" th:action="@{/people/{id}(id=${person.getPersonId()})}">
+    <button type="submit">Delete Person</button>
+</form>
+
+</body>
+</html>
